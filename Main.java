@@ -61,11 +61,41 @@ public class Main {
         }
     }
 
-    // Temporary placeholder methods to make the code compile safely
-    private static void searchStudentById() { 
-        System.out.println("Search feature coming in the next commit..."); 
+    // Replace the old placeholder method with this:
+    private static void searchStudentById() {
+        if (studentList.isEmpty()) {
+            System.out.println("No records available to search.");
+            return;
+        }
+        System.out.print("Enter the Student ID to search: ");
+        String searchId = scanner.nextLine().trim();
+        boolean found = false;
+
+        for (Student s : studentList) {
+            if (s.getStudentId().equalsIgnoreCase(searchId)) {
+                System.out.println("\n--- Record Match Found ---");
+                s.displayStudentDetails();
+                found = true;
+                break;
+            }
+        }
+        if (!found) {
+            System.out.println("Student with ID '" + searchId + "' not found.");
+        }
     }
-    private static void calculateAverageMarks() { 
-        System.out.println("Average calculation coming in the next commit..."); 
+
+    // Replace the old placeholder method with this:
+    private static void calculateAverageMarks() {
+        if (studentList.isEmpty()) {
+            System.out.println("No marks recorded yet.");
+            return;
+        }
+        double totalMarks = 0;
+        for (Student s : studentList) {
+            totalMarks += s.getMarks();
+        }
+        double average = totalMarks / studentList.size();
+        System.out.printf("\nTotal Active Students: %d\n", studentList.size());
+        System.out.printf("Class Average Metric: %.2f\n", average);
     }
 }
